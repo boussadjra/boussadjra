@@ -13,8 +13,5 @@ I'm a web developer  who loves code and UI design, I like to build something tha
     
 To learn more about me please take a look at my [personal website](https://boussadjra-brahim.vercel.app)
 
-Please don't forget to star ⭐⭐⭐⭐⭐ the repositories below if you find them interesting)
-  
-
-  <a href="https://github.com/boussadjra"><img alt="views" title="Github views" src="https://freshidea.com/jonah/app/ghpvc/"/></a>
+Please don't forget to star ⭐ the repositories below if you find them interesting)
 
