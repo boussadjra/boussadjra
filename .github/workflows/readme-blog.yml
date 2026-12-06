@@ -1,0 +1,36 @@
+name: Update README blog list
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  blog:
+    name: Update the blog list from the portfolio repo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch the portfolio blog folder
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --filter=blob:none --sparse \
+            https://github.com/boussadjra/boussadjra-brahim.git "$RUNNER_TEMP/portfolio"
+          git -C "$RUNNER_TEMP/portfolio" sparse-checkout set content/blog
+      - name: Update the blog list
+        run: node .github/scripts/update-blog-list.mjs "$RUNNER_TEMP/portfolio/content/blog"
+      - name: Commit the list if it changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- README.md; then
+            echo "No blog list change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "chore: update README blog list"
+          git push

@@ -1,0 +1,16 @@
+{
+  "name": "profile-readme-assets",
+  "private": true,
+  "type": "module",
+  "description": "Renders the images used by the profile README",
+  "scripts": {
+    "build": "node build-assets.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@iconify-json/material-symbols": "^1.2.102",
+    "@iconify-json/simple-icons": "^1.2.105",
+    "playwright": "^1.63.0"
+  }
+}
